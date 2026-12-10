@@ -1,0 +1,649 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ANGEL OF WAR </title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #171414;
+            color: white;
+            font-family: Arial, sans-serif;
+        }
+
+        header {
+            background: #121010;
+            padding: 25px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+            letter-spacing: 3px;
+        }
+
+        .logo span {
+            color: #14e9df;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 25px;
+            font-size: 14px;
+        }
+
+        nav a:hover {
+            color: #e9d7b7;
+        }
+
+        .cart-btn {
+            background: #c5a46d;
+            color: black;
+            border: none;
+            padding: 12px 18px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .hero {
+            min-height: 85vh;
+            display: flex;
+            align-items: center;
+            padding: 60px 8%;
+            background: linear-gradient(
+                90deg,
+                #373333 20%,
+                #0009 100%
+            ),
+            url("images/Background.jpeg")
+            center/cover;
+        }
+
+        .hero h1 {
+            font-size: clamp(45px, 7vw, 85px);
+            line-height: 1.1;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 span {
+            color: #c5a46d;
+        }
+
+        .hero p {
+            color: #ccc;
+            font-size: 17px;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #c5a46d;
+            color: black;
+            padding: 15px 30px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: white;
+        }
+
+        .products {
+            padding: 80px 8%;
+            text-align: center;
+        }
+
+        .products h2 {
+            font-size: 38px;
+            margin-bottom: 30px;
+        }
+
+        /* SEARCH BAR */
+
+        .search-container {
+            margin: 0 auto 35px;
+            max-width: 450px;
+        }
+
+        #searchInput {
+            width: 100%;
+            padding: 15px;
+            background: #171717;
+            color: white;
+            border: 1px solid #c5a46d;
+            outline: none;
+            font-size: 15px;
+        }
+
+        #searchInput::placeholder {
+            color: #aaa;
+        }
+
+        .product-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .product {
+            background: #171717;
+            padding-bottom: 20px;
+        }
+
+        .product img {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+        }
+
+        .product h3 {
+            margin: 20px 0 10px;
+        }
+
+        .product p {
+            color: #c5a46d;
+            margin-bottom: 15px;
+        }
+
+        .product button {
+            background: #c5a46d;
+            border: none;
+            padding: 12px 25px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .product button:hover,
+        .cart-btn:hover {
+            background: white;
+        }
+
+        .no-results {
+            color: #c5a46d;
+            padding: 25px;
+            display: none;
+        }
+
+        .about {
+            padding: 80px 10%;
+            text-align: center;
+            background: #151515;
+        }
+
+        .about h2 {
+            font-size: 35px;
+            margin-bottom: 20px;
+        }
+
+        .about p {
+            color: #ccc;
+            line-height: 1.8;
+            max-width: 650px;
+            margin: auto;
+        }
+
+        footer {
+            padding: 30px;
+            text-align: center;
+            color: #888;
+            background: #080808;
+        }
+
+        /* SHOPPING CART */
+
+        .cart-panel {
+            position: fixed;
+            top: 0;
+            right: -420px;
+            width: 400px;
+            max-width: 100%;
+            height: 100vh;
+            background: #171717;
+            z-index: 1000;
+            padding: 25px;
+            transition: 0.4s;
+            overflow-y: auto;
+            border-left: 2px solid #c5a46d;
+        }
+
+        .cart-panel.open {
+            right: 0;
+        }
+
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .cart-header h2 {
+            color: #c5a46d;
+        }
+
+        .close-cart {
+            background: none;
+            color: white;
+            border: none;
+            font-size: 30px;
+            cursor: pointer;
+        }
+
+        .cart-item {
+            padding: 15px 0;
+            border-bottom: 1px solid #444;
+            line-height: 1.8;
+            text-align: left;
+        }
+
+        .remove-btn {
+            background: #c5a46d;
+            border: none;
+            padding: 7px 12px;
+            cursor: pointer;
+            margin-top: 8px;
+        }
+
+        .cart-total {
+            margin: 25px 0;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .cart-total span {
+            color: #c5a46d;
+        }
+
+        .checkout-btn {
+            width: 100%;
+            padding: 15px;
+            background: #c5a46d;
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .checkout-btn:hover {
+            background: white;
+        }
+
+        .empty-cart {
+            color: #aaa;
+        }
+
+        @media (max-width: 700px) {
+            header {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            nav a {
+                margin: 0 8px;
+            }
+
+            .product-container {
+                grid-template-columns: 1fr;
+            }
+
+            .hero {
+                min-height: 65vh;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header>
+        <div class="logo">
+            ANGEL <span>OF WAR</span>
+        </div>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#shop">Shop</a>
+            <a href="#about">About</a>
+        </nav>
+
+        <button class="cart-btn" onclick="toggleCart()">
+             CART (<span id="cartCount">0</span>)
+        </button>
+    </header>
+
+    <!-- HOME -->
+
+    <section class="hero" id="home">
+        <div>
+            <h2>
+                WEAR YOUR<br>
+                <span>POWER.</span>
+            </h2>
+
+            <p>
+                Be different. Be fearless.
+            </p>
+
+            <a href="#shop" class="btn">
+                SHOP COLLECTION
+            </a>
+        </div>
+    </section>
+
+    <!-- PRODUCTS -->
+
+    <section class="products" id="shop">
+
+        <h2>OUR COLLECTION</h2>
+
+        <!-- SEARCH BAR -->
+
+        <div class="search-container">
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Search for a product..."
+                oninput="searchProducts()"
+            >
+        </div>
+
+        <p class="no-results" id="noResults">
+            No products found. Try another search.
+        </p>
+
+        <div class="product-container" id="productContainer">
+
+            <div class="product">
+                <img src="Images/Original.jpeg"
+                     alt=" T-shirt">
+
+                <h3>Angel of War Original</h3>
+                <p>R200</p>
+
+                <button onclick="addToCart('Aow Original', 200)">
+                    ADD TO CART
+                </button>
+            </div>
+
+            <div class="product">
+                <img src="Images/Aow.jpeg"
+                     alt="T-shirt">
+
+                <h3>AoW x William's art</h3>
+                <p>R250</p>
+
+                <button onclick="addToCart('AoW x Williams art', 250)">
+                    ADD TO CART
+                </button>
+            </div>
+
+            <div class="product">
+                <img src="Images/Limitless sky.jpeg"
+                     alt="Graphic T-shirt">
+
+                <h3>AoW limitless sky</h3>
+                <p>R350</p>
+
+                <button onclick="addToCart('AoW limitless skyt', 350)">
+                    ADD TO CART
+                </button>
+            </div>
+
+             <div class="product">
+                <img src="Images/William.jpeg"
+                     alt="Graphic T-shirt">
+
+                <h3>William</h3>
+                <p>R300</p>
+
+                <button onclick="addToCart('William', 300)">
+                    ADD TO CART
+                </button>
+            </div>
+
+             <div class="product">
+                <img src="Images/Angel of war.jpeg"
+                     alt="T-shirt">
+
+                <h3>Angel of War</h3>
+                <p>R200</p>
+
+                <button onclick="addToCart('Angel of War', 200)">
+                    ADD TO CART
+                </button>
+            </div>
+
+            <div class="product">
+                <img src="Images/Nsovo.jpeg"
+                     alt="T-shirt">
+
+                <h3>AoW Nsovo means GRACE</h3>
+                <p>R250</p>
+
+                <button onclick="addToCart('Angel of War', 250)">
+                    ADD TO CART
+                </button>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+
+    <section class="about" id="about">
+        <h2>ABOUT ANGEL OF WAR</h2>
+
+        <p>
+            ANGEL OF WAR is more than a clothing brand.
+            We represent confidence, individuality and
+            fearless.
+        </p>
+    </section>
+
+    <!-- FOOTER -->
+
+    <footer>
+        <p>© 2026 ANGEL OF WAR. ALL RIGHTS RESERVED.</p>
+        <p>STREETWEAR WITHOUT COMPROMISE.</p>
+    </footer>
+
+    <!-- SHOPPING CART PANEL -->
+
+    <div class="cart-panel" id="cartPanel">
+
+        <div class="cart-header">
+            <h2>YOUR CART</h2>
+
+            <button class="close-cart" onclick="toggleCart()">
+                &times;
+            </button>
+        </div>
+
+        <div id="cartItems"></div>
+
+        <div class="cart-total">
+            TOTAL: <span id="cartTotal">R0</span>
+        </div>
+
+        <button class="checkout-btn" onclick="checkout()">
+            ORDER ON WHATSAPP
+        </button>
+
+    </div>
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        // WHATSAPP NUMBER
+    
+
+        let phone = "27825450395";
+
+        // SHOPPING CART
+
+        let cart = [];
+
+        // ADD PRODUCT TO CART
+
+        function addToCart(product, price) {
+
+            cart.push({
+                name: product,
+                price: price
+            });
+
+            updateCart();
+
+            alert(product + " added to your cart!");
+        }
+
+        // UPDATE CART
+
+        function updateCart() {
+
+            let cartItems = document.getElementById("cartItems");
+
+            document.getElementById("cartCount").innerText = cart.length;
+
+            if (cart.length === 0) {
+
+                cartItems.innerHTML =
+                    '<p class="empty-cart">Your cart is empty.</p>';
+
+            } else {
+
+                cartItems.innerHTML = cart.map((item, index) => `
+
+                    <div class="cart-item">
+
+                        <strong>${item.name}</strong><br>
+
+                        Price: R${item.price}<br>
+
+                        <button class="remove-btn"
+                            onclick="removeItem(${index})">
+                            REMOVE
+                        </button>
+
+                    </div>
+
+                `).join("");
+            }
+
+            let total = cart.reduce(
+                (sum, item) => sum + item.price, 0
+            );
+
+            document.getElementById("cartTotal").innerText =
+                "R" + total;
+        }
+
+        // REMOVE PRODUCT
+
+        function removeItem(index) {
+
+            cart.splice(index, 1);
+
+            updateCart();
+        }
+
+        // OPEN AND CLOSE CART
+
+        function toggleCart() {
+
+            document.getElementById("cartPanel")
+                .classList.toggle("open");
+        }
+
+        // SEARCH PRODUCTS
+
+        function searchProducts() {
+
+            let search = document.getElementById("searchInput")
+                .value.toLowerCase();
+
+            let products = document.querySelectorAll(".product");
+
+            let found = 0;
+
+            products.forEach(product => {
+
+                let productName = product.querySelector("h3")
+                    .innerText.toLowerCase();
+
+                if (productName.includes(search)) {
+
+                    product.style.display = "block";
+                    found++;
+
+                } else {
+
+                    product.style.display = "none";
+                }
+            });
+
+            document.getElementById("noResults").style.display =
+                found === 0 ? "block" : "none";
+        }
+
+        // WHATSAPP CHECKOUT
+
+        function checkout() {
+
+            if (cart.length === 0) {
+
+                alert("Your shopping cart is empty!");
+
+                return;
+            }
+
+            if (phone.includes("X")) {
+                alert("Please add your real WhatsApp number in the code first.");
+                return;
+            }
+
+            let message = "Hello ANGEL OF WAR! I want to place an order:\n\n";
+
+            cart.forEach(item => {
+
+                message += item.name +
+                    " - R" + item.price + "\n";
+            });
+
+            let total = cart.reduce(
+                (sum, item) => sum + item.price, 0
+            );
+
+            message += "\nTOTAL: R" + total;
+
+            let url = "https://wa.me/" + phone +
+                "?text=" + encodeURIComponent(message);
+
+            window.open(url, "_blank");
+        }
+
+        // INITIAL CART DISPLAY
+
+        updateCart();
+
+    </script>
+
+</body>
+</html>
